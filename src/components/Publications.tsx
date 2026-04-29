@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, Users, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { FileText, Users, ExternalLink, ChevronDown, ChevronUp, BookOpen } from 'lucide-react';
 
 interface Publication {
   id: number;
@@ -23,13 +23,12 @@ const publications: Publication[] = [
     category: "Review",
     link: "#",
     cited: 0,
-    abstract: "In this study, we identified a panel of genetic markers that predict response to immunotherapy treatments in patients with non-small cell lung cancer. Using machine learning approaches on a dataset of over 1,000 patients, we developed a predictive model with 85% accuracy."
+    abstract: "In this study, we provide a comprehensive review of computation offloading strategies in edge-cloud architectures. We analyze recent trends, performance metrics, and the integration of machine learning for optimizing latency and energy in IoT environments."
   },
-  
 ];
 
-const categories = ['All', 'Journal Article', 'Review', 'Book Chapter', 'Conference Paper'];
-const years = [2027,2026,2025,2024,2023, 'All Years'];
+const categories = ['All', 'Journal Article', 'Review', 'Conference Paper'];
+const years = [2027, 2026, 2025, 2024, 2023, 'All Years'];
 
 const Publications = () => {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -47,24 +46,34 @@ const Publications = () => {
   };
 
   return (
-    <section id="publications" className="py-16 md:py-24 bg-gray-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <h2 className="text-3xl font-serif font-bold text-indigo-900 mb-4">Publications</h2>
-          <div className="w-20 h-1 bg-teal-600 mx-auto mb-6"></div>
-          <p className="text-lg text-gray-700">
-            My published research in peer-reviewed journals, conferences, and books.
+    <section id="publications" className="py-20 md:py-28 section-darker relative overflow-hidden">
+      {/* Background accents */}
+      <div className="absolute top-0 right-0 w-full h-full bg-grid-pattern opacity-30 pointer-events-none" />
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-2xl mx-auto text-center mb-16">
+          <span className="tag-badge-cyan mb-4 inline-flex items-center gap-2">
+            <BookOpen className="h-4 w-4" />
+            Academic Contributions
+          </span>
+          <h2 className="section-heading">Publications</h2>
+          <div className="section-divider mx-auto" />
+          <p className="text-gray-400 text-base leading-relaxed">
+            My published research in peer-reviewed journals, conferences, and reviews.
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <div className="flex flex-wrap justify-center mb-8 gap-4">
-            <div className="w-full md:w-auto">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Filter by type:</label>
+          {/* Filters */}
+          <div className="glass-card p-4 md:p-6 mb-10 flex flex-wrap gap-6 items-end justify-center md:justify-start">
+            <div className="w-full sm:w-auto flex-grow max-w-xs">
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-widest mb-2">
+                Type
+              </label>
               <select
                 value={activeCategory}
                 onChange={(e) => setActiveCategory(e.target.value)}
-                className="w-full md:w-auto px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-4 py-2.5 rounded-xl bg-midnight-700 border border-white/10 text-white focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow transition-all appearance-none"
               >
                 {categories.map(category => (
                   <option key={category} value={category}>{category}</option>
@@ -72,12 +81,14 @@ const Publications = () => {
               </select>
             </div>
             
-            <div className="w-full md:w-auto">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Filter by year:</label>
+            <div className="w-full sm:w-auto flex-grow max-w-xs">
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-widest mb-2">
+                Year
+              </label>
               <select
                 value={activeYear}
                 onChange={(e) => setActiveYear(e.target.value)}
-                className="w-full md:w-auto px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-4 py-2.5 rounded-xl bg-midnight-700 border border-white/10 text-white focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow transition-all appearance-none"
               >
                 {years.map(year => (
                   <option key={year} value={year}>{year}</option>
@@ -86,63 +97,90 @@ const Publications = () => {
             </div>
           </div>
 
-          <div className="space-y-4">
-            {filteredPublications.map(pub => (
-              <div 
-                key={pub.id} 
-                className="bg-white rounded-lg shadow-sm overflow-hidden transition-all duration-300"
-              >
-                <div className="p-6">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <div className="flex items-center mb-2">
-                        <FileText className="h-5 w-5 text-indigo-900 mr-2" />
-                        <span className="text-sm font-medium text-teal-600">{pub.category}</span>
-                        <span className="mx-2 text-gray-400">•</span>
-                        <span className="text-sm text-gray-600">{pub.year}</span>
+          {/* Publications List */}
+          <div className="space-y-6">
+            {filteredPublications.length === 0 ? (
+              <div className="text-center py-12 glass-card">
+                <p className="text-gray-400">No publications found matching the selected filters.</p>
+              </div>
+            ) : (
+              filteredPublications.map(pub => (
+                <div 
+                  key={pub.id} 
+                  className="glass-card-hover overflow-hidden transition-all duration-300"
+                >
+                  <div className="p-6 md:p-8">
+                    <div className="flex flex-col md:flex-row justify-between items-start gap-4">
+                      <div className="flex-grow">
+                        <div className="flex flex-wrap items-center gap-3 mb-3">
+                          <span className="tag-badge-gold text-xs px-2.5 py-0.5 rounded-md">
+                            {pub.category}
+                          </span>
+                          <span className="text-sm font-medium text-cyan-glow bg-cyan-glow/10 px-2 py-0.5 rounded-md">
+                            {pub.year}
+                          </span>
+                          {pub.cited > 0 && (
+                            <span className="text-xs text-gray-400 flex items-center gap-1">
+                              Cited: <span className="text-white font-medium">{pub.cited}</span>
+                            </span>
+                          )}
+                        </div>
+                        
+                        <h3 className="text-xl font-serif font-bold text-white mb-3 hover:text-cyan-glow transition-colors">
+                          {pub.title}
+                        </h3>
+                        
+                        <div className="flex items-start md:items-center gap-2 mb-3">
+                          <Users className="h-4 w-4 text-gray-500 mt-1 md:mt-0 flex-shrink-0" />
+                          <span className="text-sm text-gray-300">{pub.authors}</span>
+                        </div>
+                        
+                        <div className="flex items-center">
+                          <span className="text-sm font-semibold text-gray-400 uppercase tracking-wide">
+                            {pub.journal}
+                          </span>
+                        </div>
                       </div>
                       
-                      <h3 className="text-xl font-semibold text-indigo-900 mb-2">{pub.title}</h3>
-                      
-                      <div className="flex items-center mb-3">
-                        <Users className="h-4 w-4 text-gray-500 mr-2" />
-                        <span className="text-sm text-gray-700">{pub.authors}</span>
-                      </div>
-                      
-                      <div className="flex items-center mb-4">
-                        <span className="text-sm font-medium text-gray-800">{pub.journal}</span>
-                        <span className="mx-2 text-gray-400">•</span>
-                        <span className="text-sm text-gray-600">Cited: {pub.cited}</span>
-                      </div>
+                      <button
+                        onClick={() => toggleExpand(pub.id)}
+                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors flex-shrink-0"
+                        aria-label="Toggle abstract"
+                      >
+                        {expandedId === pub.id ? (
+                          <ChevronUp className="h-5 w-5" />
+                        ) : (
+                          <ChevronDown className="h-5 w-5" />
+                        )}
+                      </button>
                     </div>
                     
-                    <button
-                      onClick={() => toggleExpand(pub.id)}
-                      className="p-1 rounded-full hover:bg-gray-100 transition-colors"
+                    <div 
+                      className={`grid transition-all duration-500 ease-in-out ${
+                        expandedId === pub.id ? 'grid-rows-[1fr] opacity-100 mt-6' : 'grid-rows-[0fr] opacity-0 mt-0'
+                      }`}
                     >
-                      {expandedId === pub.id ? (
-                        <ChevronUp className="h-5 w-5 text-gray-500" />
-                      ) : (
-                        <ChevronDown className="h-5 w-5 text-gray-500" />
-                      )}
-                    </button>
-                  </div>
-                  
-                  {expandedId === pub.id && (
-                    <div className="mt-4 pt-4 border-t border-gray-100">
-                      <h4 className="text-sm font-medium text-gray-700 mb-2">Abstract</h4>
-                      <p className="text-gray-700 text-sm mb-4">{pub.abstract}</p>
-                      <a 
-                        href={pub.link} 
-                        className="inline-flex items-center text-indigo-600 hover:text-indigo-800 transition-colors text-sm font-medium"
-                      >
-                        View Publication <ExternalLink className="ml-1 h-4 w-4" />
-                      </a>
+                      <div className="overflow-hidden">
+                        <div className="pt-6 border-t border-white/10">
+                          <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-3">
+                            Abstract
+                          </h4>
+                          <p className="text-gray-300 text-sm leading-relaxed mb-6">
+                            {pub.abstract}
+                          </p>
+                          <a 
+                            href={pub.link} 
+                            className="btn-outline py-2 px-4 text-xs inline-flex gap-2"
+                          >
+                            View Publication <ExternalLink className="h-3 w-3" />
+                          </a>
+                        </div>
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       </div>
